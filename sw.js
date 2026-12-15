@@ -1,6 +1,6 @@
 // Appli Angélique 1 : réseau d'abord, copie locale si hors ligne. Changer le numéro à chaque publication.
-const V='angelique1-v4';
-const F=['./','index.html','manifest.webmanifest','icone-bleue-180.png','icone-bleue-192.png','icone-bleue-512.png'];
+const V='angelique1-v5';
+const F=['./','index.html','manifest.webmanifest','icone-doree-180.png','icone-doree-192.png','icone-doree-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('angelique1-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
