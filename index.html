@@ -2,7 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Appli L’Angélique 1</title>
-<meta name="claude:search" content="Prototype d'appli mobile pour les résidents de L'Angélique 1 : accueil avec alertes éventuelles, aide en cas de problème, contacts avec appel direct, vie pratique et règles. On y cherche une information, on essaie la publication d'une alerte. Illustration d'un immeuble blanc et bleu, navigation en bas. Autres noms : livret d'accueil numérique, appli de copropriété.">
+<meta name="claude:search" content="Prototype d'appli mobile pour les résidents de L'Angélique 1 : accueil avec raccourcis, aide en cas de problème, contacts avec appel direct, vie pratique et règles. On y cherche une information. Illustration d'un immeuble blanc et bleu, navigation en bas. Autres noms : livret d'accueil numérique, appli de copropriété.">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#1f4e7a">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-192.png"><link rel="icon" href="icone-192.png">
 <style>
@@ -31,7 +31,7 @@ header :focus-visible{outline-color:#fff}
 </style>
 <header><div class="w"><h1>L’Angélique 1<small>95 rue des Équarts, Niort</small></h1>
 <button id="bt" aria-label="Agrandir le texte" aria-pressed="false">A+</button><button id="bs" aria-label="Rechercher" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button></div></header>
-<div id="hl" hidden role="status"><div class="w">Hors ligne. Tout reste consultable, mais les infos du moment peuvent avoir changé.</div></div>
+<div id="hl" hidden role="status"><div class="w">Hors ligne. Tout reste consultable.</div></div>
 <div id="rech" class="w" hidden><input id="q" type="search" placeholder="Chauffage, parking, bruit…" aria-label="Rechercher dans l’appli" autocomplete="off"><div id="res" aria-live="polite"></div></div>
 <style>
 main section{padding-top:24px}.tete{display:grid;gap:6px;margin-bottom:18px}
@@ -49,8 +49,7 @@ main section{padding-top:24px}.tete{display:grid;gap:6px;margin-bottom:18px}
 <div class="loge"><div class="w"><div id="loge"></div><a class="b" href="tel:0677759236">Appeler</a></div></div>
 <div class="w"><div id="bloc" hidden><h2 id="tal">Infos du moment</h2><div id="alertes"></div></div>
 <h2 class="qc">Que cherchez-vous ?</h2><div class="tu"><a href="#probleme">J’ai un problème<small>Panne, fuite, portail, bruit</small></a><a href="#contacts">Contacts<small>Gardiens, syndic, dépannages</small></a><a href="#pratique">Vie pratique<small>Parking, tri, encombrants, fibre</small></a><a href="#regles">Règles<small>Travaux, balcons, animaux</small></a></div>
-<div class="duo"><button class="b" id="notif"><svg class="i" viewBox="0 0 24 24"><path d="M6 16V10a6 6 0 0112 0v6l2 2H4zM10 21h4"/></svg>Recevoir les alertes</button><a class="b s" href="#installer">Installer l’appli</a></div><p id="nmsg" role="status" style="margin-top:12px"></p>
-<p class="ex">Version de démonstration. <a href="#publier">Essayer de publier une alerte</a></p></div></section>
+<div class="duo"><a class="b s" href="#installer">Installer l’appli</a></div></div></section>
 <style>
 .pb{border-top:1px solid var(--trait)}.pb:last-child{border-bottom:1px solid var(--trait)}
 summary{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 0;font-weight:700;font-size:1.06rem;line-height:1.25;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
@@ -65,7 +64,7 @@ summary::after{content:"";width:.6em;height:.6em;border:solid var(--v);border-wi
 <section id="s-pratique" class="w"><div class="tete"><h2>Vie pratique</h2></div><div id="prs"></div></section>
 <section id="s-regles" class="w"><div class="tete"><h2>Règles de la résidence</h2><p id="bruit" class="imp" style="background:var(--pale)"></p></div><div id="rgs"></div></section>
 <section id="s-installer" class="w"><div class="tete"><h2>Installer l’appli</h2><p class="dim">Une icône apparaît sur votre téléphone, comme une appli classique. Ouvrez-la une première fois avec Internet : ensuite, tout se consulte sans réseau.</p></div>
-<div class="cp"><h3>Sur iPhone</h3><ul><li>Ouvrez l’adresse de l’appli dans <b>Safari</b>.</li><li>Touchez le bouton <b>Partager</b>.</li><li>Choisissez <b>Sur l’écran d’accueil</b>, puis <b>Ajouter</b>.</li><li>Ouvrez l’appli depuis sa nouvelle icône pour activer les alertes.</li></ul>
+<div class="cp"><h3>Sur iPhone</h3><ul><li>Ouvrez l’adresse de l’appli dans <b>Safari</b>.</li><li>Touchez le bouton <b>Partager</b>.</li><li>Choisissez <b>Sur l’écran d’accueil</b>, puis <b>Ajouter</b>.</li></ul>
 <h3>Sur Android</h3><ul><li>Ouvrez l’adresse de l’appli dans <b>Chrome</b>.</li><li>Touchez le menu <b>⋮</b> en haut à droite.</li><li>Choisissez <b>Ajouter à l’écran d’accueil</b> ou <b>Installer l’application</b>.</li></ul><a class="b s" href="#infos">Retour à l’accueil</a></div></section>
 <style>form{display:grid;gap:16px}label{display:grid;gap:6px;font-weight:700}form input,form select,form textarea{width:100%;min-height:50px;border:2px solid var(--trait);border-radius:12px;background:var(--bg);padding:10px 12px;font-weight:500}form textarea{min-height:110px;resize:vertical}</style>
 <section id="s-publier" class="w"><div class="tete"><h2>Publier une alerte</h2><p class="imp">Démonstration : l’alerte s’affiche uniquement sur cet appareil. Dans la version finale, cet écran sera réservé aux personnes autorisées.</p></div>
@@ -106,7 +105,7 @@ contacts:[
 ['depannage','Dépannages 24h/24, 7j/7',`<h3>REGIONAL Ascenseurs</h3>${tel('0805 690 218')}<h3>DALKIA, chauffage et eau chaude</h3>${tel('0810 804 805')}<h3>BRUNET SEGUIN, parties communes, ventilation et fuites</h3>${tel('05 49 33 02 83')}`],
 ['services','Portail du garage et déchets volumineux',`<h3>CHAUVET, portail du garage</h3>${tel('05 49 73 38 29')}<h3>Collecte des déchets volumineux (gratuit)</h3>${tel('0800 33 54 68')}`]],
 pratique:[
-['loge','La loge et les gardiens',`<p>Les gardiens s’occupent de l’entretien des parties communes, de la surveillance générale, des colis et courriers volumineux, des clés à remettre aux prestataires autorisés et des incidents à signaler.</p><p>Fermetures exceptionnelles : voir l’accueil de l’appli, les affichages du hall et le site de la copropriété.</p>${gard}`],
+['loge','La loge et les gardiens',`<p>Les gardiens s’occupent de l’entretien des parties communes, de la surveillance générale, des colis et courriers volumineux, des clés à remettre aux prestataires autorisés et des incidents à signaler.</p><p>Fermetures exceptionnelles : voir les affichages du hall et le site de la copropriété.</p>${gard}`],
 ['parking','Parking et stationnement',`<h3>Parking souterrain</h3>${li(['Respectez votre numéro de place.','N’occupez pas une place libre sans l’accord du syndic.','Respectez les zones de circulation.','Ne laissez pas tourner votre moteur.','Les garages servent uniquement au remisage : pas d’atelier de réparation ni de matière inflammable.'])}<h3>Parkings publics gratuits</h3>${li(['À droite de la résidence : environ 126 places (100 + 26).','À gauche : environ 28 places (16 avec accroches-vélos, 8 et 4).'])}<div class="plan" id="plan"></div>`],
 ['tri','Tri et poubelles',`${tab([['Emballages recyclables','Bac jaune'],['Ordures ménagères','Bac gris'],['Verre','Bac vert']])}<p>Les bacs de tri sont à l’extérieur, repérés sur le plan du parking.</p>${li(['Fermez bien la porte du local poubelles.','N’y entreposez aucun objet destiné aux poubelles ou à la déchetterie.','Emballez vos déchets : rien en vrac ni de liquide dans les vide-ordures.'])}`],
 ['volumineux','Déchets volumineux',`<p>Collecte gratuite à domicile par l’Agglomération du Niortais. Ne déposez jamais d’objet dans les parties communes ou dehors sans avoir appelé ce service.</p>${tel('0800 33 54 68')}`],
@@ -151,23 +150,22 @@ etats();setInterval(etats,30000);
 
 // Alertes (démonstration, enregistrées sur l'appareil)
 const T={ascenseur:['Ascenseur en panne','L’ascenseur est arrêté. Le dépanneur est prévenu.'],portail:['Portail du garage bloqué','Le portail du garage ne s’ouvre plus. L’entreprise est prévenue.'],eau:['Coupure d’eau','L’eau sera coupée demain de 9h à 11h pour des travaux.'],chauffage:['Panne de chauffage','Le chauffage est en panne. DALKIA est prévenu.'],loge:['Loge fermée','La loge sera exceptionnellement fermée demain.',1],autre:['Information','',1]};
-let A=lire('alertes',[]).filter(a=>!a.x);
+try{localStorage.removeItem('ang1-alertes')}catch{}
+let A=lire('alertes2',[]);
 const qd=d=>new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'}).format(d);
 function alertes(){A=A.filter(a=>!a.f||Date.now()-a.f<864e5);const e=A.filter(a=>!a.f),f=A.filter(a=>a.f);$('bloc').hidden=!A.length;
  $('alertes').innerHTML=[...e,...f].sort((a,b)=>!!a.f-!!b.f||b.d-a.d).map(a=>`<article class="al ${a.f?'fini':a.i?'info':''}"><div class="h">${a.f?OK:a.i?IN:AL}<div><span class="et">${a.f?'Terminé':a.i?'À savoir':'En cours'}</span><h3>${esc(a.t)}</h3></div></div><p>${esc(a.m)}</p><p class="m">${esc(a.o)} · ${qd(a.f||a.d)}</p><button class="b s" data-f="${a.id}">${a.f?'Supprimer':'Marquer comme terminé'}</button></article>`).join('');
  document.querySelectorAll('nav i').forEach(x=>x.remove());if(e.length)$('n-infos').insertAdjacentHTML('beforeend',`<i aria-label="${e.length} infos en cours">${e.length}</i>`)}
 const NAV=[['infos','Accueil','<path d="M3 11l9-8 9 8M5 10v11h14V10M10 21v-6h4v6"/>'],['probleme','Problème','<path d="M14 6a4.500 4.500 0 015-3l-2.500 3 1.500 2 3.500-1a4.500 4.500 0 01-6 4.500L7 20a2 2 0 01-3-3l8.500-8.500"/>'],['contacts','Contacts','<path d="M5 3h4l2 5-2.500 1.500a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2"/>'],['pratique','Pratique','<circle cx="8" cy="15" r="5"/><path d="M11.500 11.500L20 3M16 7l3 3"/>'],['regles','Règles','<path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/>']];
 $('nav').innerHTML=NAV.map(n=>`<a id="n-${n[0]}" href="#${n[0]}">${ic(n[2])}${n[1]}</a>`).join('');alertes();
-$('alertes').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const a=A.find(x=>x.id==b.dataset.f);if(a.f)A=A.filter(x=>x!==a);else a.f=Date.now();ecrire('alertes',A);alertes()};
+$('alertes').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const a=A.find(x=>x.id==b.dataset.f);if(a.f)A=A.filter(x=>x!==a);else a.f=Date.now();ecrire('alertes2',A);alertes()};
 $('f-t').innerHTML=Object.entries(T).map(([k,v])=>`<option value="${k}">${k==='autre'?'Autre information':v[0]}</option>`).join('');
 $('f-o').innerHTML=['Toute la résidence',...'ABCDEFG'.split('').map(c=>'Cage '+c),'Garage','Extérieur'].map(o=>`<option>${o}</option>`).join('');
 const pre=()=>{$('f-m').value=T[$('f-t').value][1]};$('f-t').onchange=pre;pre();
 let to;const toast=(t,m)=>{const x=$('toast');x.hidden=true;x.innerHTML=`<b>${esc(t)}</b>${esc(m)}`;void x.offsetWidth;x.hidden=false;clearTimeout(to);to=setTimeout(()=>x.hidden=true,6000)};
 let reg=null;
-$('fp').onsubmit=e=>{e.preventDefault();const k=T[$('f-t').value],m=$('f-m').value.trim();if(!m)return;const a={id:Date.now(),t:k[0],o:$('f-o').value,m,d:Date.now(),i:k[2]||($('f-t').value==='eau'?1:0)};A.unshift(a);ecrire('alertes',A);alertes();pre();location.hash='infos';
+$('fp').onsubmit=e=>{e.preventDefault();const k=T[$('f-t').value],m=$('f-m').value.trim();if(!m)return;const a={id:Date.now(),t:k[0],o:$('f-o').value,m,d:Date.now(),i:k[2]||($('f-t').value==='eau'?1:0)};A.unshift(a);ecrire('alertes2',A);alertes();pre();location.hash='infos';
  toast(a.t+' · '+a.o,m);try{if(reg&&Notification.permission==='granted')reg.showNotification(a.t+' · '+a.o,{body:m,icon:'icone-192.png'}).catch(()=>{})}catch{}};
-$('notif').onclick=async()=>{const n=$('nmsg');if(!reg||!('Notification'in window)){n.textContent='Les notifications s’activeront une fois l’appli en ligne et installée sur le téléphone. ';return}
- try{const r=await Notification.requestPermission();n.textContent=r==='granted'?'Notifications autorisées. Pour l’essai, publiez une alerte : elle arrivera seulement sur cet appareil.':'Notifications refusées. Vous pouvez changer d’avis dans les réglages de votre téléphone.'}catch{n.textContent='Les notifications ne sont pas disponibles ici.'}};
 
 // Navigation
 function aller(){const h=location.hash.slice(1)||'infos',d=$(h),s=d&&d.tagName==='DETAILS'?h.split('-')[0]:$('s-'+h)?h:'infos';
