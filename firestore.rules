@@ -1,19 +1,34 @@
 // Règles de sécurité de la base Firebase (onglet « Entre voisins »).
 // À coller dans Console Firebase > Firestore Database > Règles, après avoir remplacé :
 //   CODE-RESIDENCE  : le code donné aux résidents (à changer si le code circule hors de la résidence)
-//   CLE-MODERATION  : le code réservé aux gardiens et à Citya
+//   CLE-MODERATION  : le code des profils Citya et bureau des gardiens
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /residences/{code} {
-      function residence() { return code == 'CODE-RESIDENCE' && request.auth != null; }
+    match /residences/{res} {
+      // Un téléphone est accepté s'il a saisi le bon code (fiche membres ou moderateurs à son nom).
+      // Changer un code ici déconnecte tout le monde : chacun devra saisir le nouveau code.
+      function fiche(q) {
+        return request.auth != null && res == 'angelique1'
+          && exists(/databases/$(database)/documents/residences/$(res)/$(q)/$(request.auth.uid));
+      }
       function moderateur() {
-        return residence() && exists(/databases/$(database)/documents/residences/$(code)/moderateurs/$(request.auth.uid));
+        return fiche('moderateurs')
+          && get(/databases/$(database)/documents/residences/$(res)/moderateurs/$(request.auth.uid)).data.cle == 'CLE-MODERATION';
+      }
+      function residence() {
+        return moderateur() || (fiche('membres')
+          && get(/databases/$(database)/documents/residences/$(res)/membres/$(request.auth.uid)).data.cle == 'CODE-RESIDENCE');
       }
 
+      match /membres/{uid} {
+        allow get: if request.auth != null && request.auth.uid == uid;
+        allow create, update: if request.auth != null && request.auth.uid == uid && res == 'angelique1'
+          && request.resource.data.keys().hasOnly(['cle']) && request.resource.data.cle == 'CODE-RESIDENCE';
+      }
       match /moderateurs/{uid} {
-        allow get: if residence() && request.auth.uid == uid;
-        allow create, update: if residence() && request.auth.uid == uid
+        allow get: if request.auth != null && request.auth.uid == uid;
+        allow create, update: if request.auth != null && request.auth.uid == uid && res == 'angelique1'
           && request.resource.data.keys().hasOnly(['cle']) && request.resource.data.cle == 'CLE-MODERATION';
       }
 

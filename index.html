@@ -50,7 +50,7 @@ main section{padding-top:24px}.tete{display:grid;gap:6px;margin-bottom:18px}
 <div class="w"><div id="bloc" hidden><h2 id="tal">Infos du moment</h2><div id="alertes"></div></div>
 <h2 class="qc">Que cherchez-vous ?</h2><div class="tu"><a href="#probleme">J’ai un problème<small>Panne, fuite, portail, bruit</small></a><a href="#contacts">Contacts<small>Gardiens, syndic, dépannages</small></a><a href="#pratique">Vie pratique<small>Parking, tri, encombrants, fibre</small></a><a href="#regles">Règles<small>Travaux, balcons, animaux</small></a><a href="#voisins" style="grid-column:1/-1">Entre voisins<small>Je donne, je cherche, j’offre mon aide</small></a></div>
 <div id="avis" aria-live="polite"></div>
-<div class="duo"><a class="b s" href="#installer">Installer l’appli</a></div></div></section>
+<div class="duo"><a class="b" id="pf-alerte" href="#publier" hidden>Publier une alerte</a><a class="b s" href="#installer">Installer l’appli</a></div><p id="pf-info" class="dim" style="margin-top:16px"></p></div></section>
 <style>
 .pb{border-top:1px solid var(--trait)}.pb:last-child{border-bottom:1px solid var(--trait)}
 summary{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 0;font-weight:700;font-size:1.06rem;line-height:1.25;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
@@ -76,14 +76,14 @@ summary::after{content:"";width:.6em;height:.6em;border:solid var(--v);border-wi
 .an .et{display:inline-block;font-size:.8rem;font-weight:800;color:var(--v);background:var(--pale);border-radius:8px;padding:2px 8px;margin-bottom:6px}.an .bs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.an .bs .b{min-height:44px}.an.sig{border:2px solid var(--al)}
 .lien{background:none;border:0;padding:8px 0;color:var(--v);text-decoration:underline;font-weight:600}#v-apercu{max-width:100%;max-height:200px;border-radius:12px;display:block}
 </style>
-<section id="s-voisins" class="w"><div class="tete"><h2>Entre voisins</h2><p class="dim">Donnez, demandez, rendez service. Chaque annonce s’efface au bout de 7 jours, sauf si son auteur la renouvelle.</p><p id="v-demo" class="imp" hidden>Démonstration : les annonces restent sur cet appareil. Code résidence d’essai : <b>1234</b>. Code modération d’essai : <b>0000</b>.</p></div>
+<section id="s-voisins" class="w"><div class="tete"><h2>Entre voisins</h2><p class="dim">Donnez, demandez, rendez service. Chaque annonce s’efface au bout de 7 jours, sauf si son auteur la renouvelle.</p><p id="v-demo" class="imp" hidden>Démonstration : les annonces restent sur cet appareil. Codes d’essai : <b>1234</b> pour les résidents, <b>0000</b> pour Citya et le bureau.</p></div>
 <div id="v-msg" class="imp" hidden></div>
-<form id="v-code" hidden><label>Code de la résidence<input id="v-c" inputmode="text" autocomplete="off" required></label><p class="dim">Ce code est réservé aux résidents. Il est affiché à la loge ou communiqué par Citya.</p><button class="b">Entrer</button></form>
-<div id="v-app" hidden><div class="vf" id="v-filtres" role="group" aria-label="Rubriques"></div>
+<div id="v-pf" hidden><p>Cet onglet est réservé aux résidents de L’Angélique 1.</p><button class="b" id="pf-v" type="button" style="margin-top:12px">Je suis résident</button></div>
+<div id="v-app" hidden><p id="v-modinfo" class="imp" hidden style="margin-bottom:14px">Mode gestion : vous voyez aussi les annonces signalées et pouvez supprimer toute annonce.</p><div class="vf" id="v-filtres" role="group" aria-label="Rubriques"></div>
 <button class="b" id="v-nouv" type="button">Publier une annonce</button>
 <form id="v-form" hidden><label>Rubrique<select id="v-r"></select></label><label>Titre<input id="v-t" maxlength="80" required placeholder="Ex. : petite table en bois"></label><label>Détails<textarea id="v-m" maxlength="600" placeholder="État, dimensions, quand passer…"></textarea></label><label>Pour vous joindre<input id="v-apt" maxlength="40" required placeholder="Ex. : Cage B, appartement 12"></label><p class="dim">Ne mettez ni votre nom ni votre téléphone si vous ne le souhaitez pas : le numéro d’appartement suffit.</p><label>Photo (facultative)<input id="v-p" type="file" accept="image/*"></label><img id="v-apercu" alt="Aperçu de la photo" hidden><button class="b" id="v-pub">Publier l’annonce</button><button class="b s" type="button" id="v-ann">Annuler</button></form>
 <div id="v-liste" aria-live="polite"></div>
-<p style="margin-top:24px"><button class="lien" id="v-mod" type="button">Espace modération (gardiens, Citya)</button></p><form id="v-modf" hidden><label>Code de modération<input id="v-mc" autocomplete="off" required></label><button class="b">Valider</button><button class="b s" type="button" id="v-moda">Annuler</button></form></div></section>
+</div></section>
 </main>
 <style>
 nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--trait);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}nav .w{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-inline:4px}
@@ -93,6 +93,13 @@ nav i{position:absolute;top:4px;left:calc(50% + 7px);min-width:19px;height:19px;
 .rs{display:block;padding:12px 0;border-bottom:1px solid var(--trait);text-decoration:none;color:var(--ink);font-weight:700}.rs small{display:block;font-weight:500;color:var(--dim);font-size:.88rem}
 </style>
 <nav aria-label="Rubriques"><div class="w" id="nav"></div></nav><div id="toast" role="alert" hidden></div>
+<style>#pf{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto}#pf .w{padding-block:32px 40px;display:grid;gap:14px;max-width:520px}#pf h2{margin-top:8px}#pf .b{width:100%}#pf .ch{display:grid;gap:10px}#pf-err{color:var(--al);font-weight:700}#pf .lien{justify-self:start}</style>
+<div id="pf" hidden role="dialog" aria-modal="true" aria-labelledby="pf-t"><div class="w">
+<div id="pf-1" class="ch"><p class="dim">Bienvenue dans l’appli de L’Angélique 1</p><h2 id="pf-t">Êtes-vous résident de L’Angélique 1 ?</h2><p class="dim">Locataire ou propriétaire, vous habitez la résidence.</p><button class="b" type="button" data-p="oui">Oui, j’habite ici</button><button class="b s" type="button" data-p="non">Non</button></div>
+<div id="pf-2" class="ch" hidden><h2>Vous êtes :</h2><button class="b s" type="button" data-p="citya">Citya, le syndic</button><button class="b s" type="button" data-p="bureau">Le bureau des gardiens (loge)</button><button class="b s" type="button" data-p="visiteur">Je consulte seulement</button><button class="lien" type="button" data-p="retour">Retour</button></div>
+<form id="pf-3" class="ch" hidden><label id="pf-lab">Code de la résidence<input id="pf-c" autocomplete="off" required></label><p class="dim" id="pf-aide"></p><p id="pf-err" role="alert"></p><button class="b" id="pf-ok">Valider</button><button class="lien" type="button" data-p="retour">Retour</button></form>
+</div></div>
+
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
@@ -208,57 +215,77 @@ $('avis').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;co
  avis()};
 avis();
 
-// Entre voisins : annonces entre résidents (Firebase), effacées au bout de 7 jours sauf renouvellement
+// Profil (résident, Citya, bureau, visiteur) et « Entre voisins » : annonces entre résidents (Firebase), effacées au bout de 7 jours sauf renouvellement
 // FB : configuration du projet Firebase (Console Firebase > Paramètres du projet > Vos applications). Laisser null = démonstration sur l'appareil.
 const FB=null;
-const FBV='13.5.1',J7=7*864e5,SIG=3;
+const FBV='13.5.1',J7=7*864e5,SIG=3,RES='angelique1';
 const RUB={donne:'Je donne',cherche:'Je cherche',aide:'J’offre mon aide',annonce:'Annonce'};
-let VS=null,VL=[],VF='',vPhoto='',VCODE=lire('voisins-code',''),VMOD=lire('voisins-mod',false);
+const PROF={resident:'Résident',citya:'Citya',bureau:'Bureau des gardiens',visiteur:'Visiteur'},GEST=p=>p==='citya'||p==='bureau';
+let PR=lire('profil',''),VS=null,VP=null,VL=[],VF='',vPhoto='';
+const VMOD=()=>GEST(PR),VOK=()=>PR==='resident'||GEST(PR);
 const vMsg=t=>{$('v-msg').hidden=!t;$('v-msg').textContent=t||''};
-let VP=null;const vStore=()=>VP||(VP=vCreer().catch(e=>{VP=null;throw e}));
+const vStore=()=>VP||(VP=vCreer().catch(e=>{VP=null;throw e}));
 async function vCreer(){
  if(!FB){const k='voisins-demo';let l=lire(k,null);
   if(!l){const n=Date.now();l=[{id:'d1',r:'donne',t:'Petite étagère blanche',m:'3 niveaux, bon état. À venir chercher le soir.',apt:'Cage C, 2e étage',photo:'',auteur:'v1',cree:n-2*864e5,expire:n+5*864e5,sigPar:[]},{id:'d2',r:'aide',t:'Arrosage de vos plantes pendant les vacances',m:'Je suis là tout l’hiver, avec plaisir.',apt:'Cage A, appartement 4',photo:'',auteur:'v2',cree:n-864e5,expire:n+6*864e5,sigPar:[]}];ecrire(k,l)}
   const s=()=>ecrire(k,l);
-  return VS={demo:1,uid:'moi',verifier:async c=>c==='1234',list:async()=>l.map(a=>({...a})),add:async a=>{l.push({...a,id:'a'+Date.now()});s()},
-   maj:async(id,p)=>{Object.assign(l.find(a=>a.id===id)||{},p);s()},suppr:async id=>{l=l.filter(a=>a.id!==id);s()},signaler:async id=>{const a=l.find(x=>x.id===id);if(a&&!a.sigPar.includes('moi'))a.sigPar.push('moi');s()},moderer:async c=>c==='0000'}}
+  return VS={demo:1,uid:'moi',entrer:async c=>c==='1234',moderer:async c=>c==='0000',list:async()=>l.map(a=>({...a})),add:async a=>{l.push({...a,id:'a'+Date.now()});s()},
+   maj:async(id,p)=>{Object.assign(l.find(a=>a.id===id)||{},p);s()},suppr:async id=>{l=l.filter(a=>a.id!==id);s()},signaler:async id=>{const a=l.find(x=>x.id===id);if(a&&!a.sigPar.includes('moi'))a.sigPar.push('moi');s()}}}
  const u=m=>`https://www.gstatic.com/firebasejs/${FBV}/firebase-${m}.js`;
  const[{initializeApp},{getAuth,signInAnonymously},F]=await Promise.all([import(u('app')),import(u('auth')),import(u('firestore'))]);
- const app=initializeApp(FB),au=getAuth(app),uid=(await signInAnonymously(au)).user.uid,db=F.getFirestore(app);
- const col=c=>F.collection(db,'residences',c||VCODE,'annonces'),TS=F.Timestamp.fromMillis,ms=t=>t&&t.toMillis?t.toMillis():t;
- return VS={uid,verifier:async c=>{try{await F.getDocs(F.query(col(c),F.limit(1)));return true}catch(e){if(e.code==='permission-denied')return false;throw e}},
+ const app=initializeApp(FB),uid=(await signInAnonymously(getAuth(app))).user.uid,db=F.getFirestore(app);
+ const col=()=>F.collection(db,'residences',RES,'annonces'),TS=F.Timestamp.fromMillis,ms=t=>t&&t.toMillis?t.toMillis():t;
+ // Le code est vérifié par les règles Firebase : la fiche n'est acceptée que si le code est le bon
+ const cle=async(q,c)=>{try{await F.setDoc(F.doc(db,'residences',RES,q,uid),{cle:c});return true}catch(e){if(e.code==='permission-denied')return false;throw e}};
+ return VS={uid,entrer:c=>cle('membres',c),moderer:c=>cle('moderateurs',c),
   list:async()=>(await F.getDocs(col())).docs.map(d=>{const x=d.data();return{...x,id:d.id,cree:ms(x.cree),expire:ms(x.expire)}}),
   add:a=>F.addDoc(col(),{...a,cree:TS(a.cree),expire:TS(a.expire)}),
   maj:(id,p)=>F.updateDoc(F.doc(col(),id),p.expire?{...p,expire:TS(p.expire)}:p),
   suppr:id=>F.deleteDoc(F.doc(col(),id)),
-  signaler:id=>F.updateDoc(F.doc(col(),id),{sigPar:F.arrayUnion(uid)}),
-  moderer:async c=>{try{await F.setDoc(F.doc(db,'residences',VCODE,'moderateurs',uid),{cle:c});return true}catch(e){if(e.code==='permission-denied')return false;throw e}}}}
+  signaler:id=>F.updateDoc(F.doc(col(),id),{sigPar:F.arrayUnion(uid)})}}
+
+// Choix du profil, à la première ouverture ou depuis l'accueil
+let pfChoix='';
+function pfEtape(e){for(const x of['pf-1','pf-2','pf-3'])$(x).hidden=x!==e;$('pf-err').textContent='';if(e==='pf-3'){$('pf-c').value='';$('pf-lab').firstChild.textContent=GEST(pfChoix)?'Code '+PROF[pfChoix]:'Code de la résidence';$('pf-aide').textContent=GEST(pfChoix)?'Code transmis par le conseil syndical.':'Ce code est affiché à la loge ou communiqué par Citya.';if(!FB)$('pf-aide').textContent+=' Démonstration : '+(GEST(pfChoix)?'0000':'1234')+'.';setTimeout(()=>$('pf-c').focus())}}
+function pfOuvrir(){$('pf').hidden=false;document.body.style.overflow='hidden';pfEtape('pf-1')}
+function pfFixer(p){PR=p;ecrire('profil',p);$('pf').hidden=true;document.body.style.overflow='';pfAccueil();vFond();if(location.hash==='#voisins')voisins()}
+function pfAccueil(){$('pf-info').innerHTML=PR?`Profil : <b>${PROF[PR]}</b> · <button class="lien" id="pf-chg" type="button">Changer</button>`:'';$('pf-alerte').hidden=!GEST(PR)}
+$('pf').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=b.dataset.p;
+ if(p==='oui'){pfChoix='resident';pfEtape('pf-3')}else if(p==='non')pfEtape('pf-2');else if(p==='retour')pfEtape(pfChoix&&pfChoix!=='resident'?'pf-2':'pf-1');
+ else if(p==='visiteur')pfFixer('visiteur');else{pfChoix=p;pfEtape('pf-3')}};
+$('pf-3').onsubmit=async e=>{e.preventDefault();const c=$('pf-c').value.trim();if(!c)return;const b=$('pf-ok');b.disabled=true;
+ try{const s=await vStore();if(await(GEST(pfChoix)?s.moderer(c):s.entrer(c)))pfFixer(pfChoix);else $('pf-err').textContent='Ce code n’est pas le bon. '+(GEST(pfChoix)?'Demandez-le au conseil syndical.':'Demandez-le à la loge.')}
+ catch{$('pf-err').textContent='Vérification impossible. Vérifiez votre connexion Internet.'}b.disabled=false};
+$('pf-info').onclick=e=>{if(e.target.id==='pf-chg')pfOuvrir()};
+$('pf-v').onclick=pfOuvrir;
+
 const jours=t=>Math.max(1,Math.ceil((t-Date.now())/864e5));
 const qj=d=>new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'}).format(d);
-function vAffiche(){const moi=VS&&VS.uid;
+function vAffiche(){const moi=VS&&VS.uid,mod=VMOD();
  $('v-filtres').innerHTML=[['','Tout'],...Object.entries(RUB)].map(([k,t])=>`<button type="button" data-r="${k}" aria-pressed="${VF===k}">${t}</button>`).join('');
- const l=VL.filter(a=>(!VF||a.r===VF)&&(VMOD||a.auteur===moi||a.sigPar.length<SIG)).sort((a,b)=>b.cree-a.cree);
+ $('v-modinfo').hidden=!mod;
+ const l=VL.filter(a=>(!VF||a.r===VF)&&(mod||a.auteur===moi||a.sigPar.length<SIG)).sort((a,b)=>(mod?b.sigPar.length-a.sigPar.length:0)||b.cree-a.cree);
  $('v-liste').innerHTML=l.map(a=>{const mien=a.auteur===moi,j=jours(a.expire),s=a.sigPar.length;
-  return`<article class="an${VMOD&&s?' sig':''}">${a.photo?`<img src="${esc(a.photo)}" alt="Photo : ${esc(a.t)}" loading="lazy">`:''}<div class="c"><span class="et">${RUB[a.r]||'Annonce'}</span><h3>${esc(a.t)}</h3>${a.m?`<p>${esc(a.m)}</p>`:''}
-  <p class="m">Contact : ${esc(a.apt)}<br>Publiée ${qj(a.cree)} · s’efface dans ${j} jour${j>1?'s':''}${VMOD&&s?`<br><b>Signalée ${s} fois</b>`:''}</p><div class="bs">
+  return`<article class="an${mod&&s?' sig':''}">${a.photo?`<img src="${esc(a.photo)}" alt="Photo : ${esc(a.t)}" loading="lazy">`:''}<div class="c"><span class="et">${RUB[a.r]||'Annonce'}</span><h3>${esc(a.t)}</h3>${a.m?`<p>${esc(a.m)}</p>`:''}
+  <p class="m">Contact : ${esc(a.apt)}<br>Publiée ${qj(a.cree)} · s’efface dans ${j} jour${j>1?'s':''}${mod&&s?`<br><b>Signalée ${s} fois</b>`:''}</p><div class="bs">
   ${mien?`<button class="b${j<=2?'':' s'}" data-v="renouv" data-id="${a.id}">Renouveler 7 jours</button><button class="b s" data-v="suppr" data-id="${a.id}">Retirer${a.r==='donne'?' (c’est donné)':''}</button>`:''}
-  ${!mien&&!VMOD?(a.sigPar.includes(moi)?'<span class="m">Signalée, merci.</span>':`<button class="lien" data-v="sig" data-id="${a.id}">Signaler</button>`):''}
-  ${VMOD&&!mien?`<button class="b r" data-v="suppr" data-id="${a.id}">Supprimer</button>${s?`<button class="b s" data-v="garder" data-id="${a.id}">Garder l’annonce</button>`:''}`:''}</div></div></article>`}).join('')
-  ||`<p class="dim" style="padding:18px 0">Aucune annonce pour l’instant${VF?' dans cette rubrique':''}. Lancez-vous !</p>`;
- $('v-mod').textContent=VMOD?'Quitter la modération':'Espace modération (gardiens, Citya)'}
+  ${!mien&&!mod?(a.sigPar.includes(moi)?'<span class="m">Signalée, merci.</span>':`<button class="lien" data-v="sig" data-id="${a.id}">Signaler</button>`):''}
+  ${mod&&!mien?`<button class="b r" data-v="suppr" data-id="${a.id}">Supprimer</button>${s?`<button class="b s" data-v="garder" data-id="${a.id}">Garder l’annonce</button>`:''}`:''}</div></div></article>`}).join('')
+  ||`<p class="dim" style="padding:18px 0">Aucune annonce pour l’instant${VF?' dans cette rubrique':''}. Lancez-vous !</p>`}
 async function vCharger(){try{const s=await vStore(),l=await s.list(),n=Date.now();
   for(const a of l.filter(a=>a.expire<=n))s.suppr(a.id).catch(()=>{});
-  VL=l.filter(a=>a.expire>n);vMsg('');return true}catch(e){vMsg(navigator.onLine===false?'Connexion Internet nécessaire pour voir les annonces entre voisins.':'Les annonces n’ont pas pu être chargées. Réessayez dans un moment.');return false}}
-function vBadge(){const b=$('n-voisins');if(!b)return;b.querySelector('i')?.remove();const vu=lire('voisins-vu',0),n=VL.filter(a=>a.cree>vu&&a.auteur!==(VS&&VS.uid)&&a.sigPar.length<SIG).length;
+  VL=l.filter(a=>a.expire>n);vMsg('');return true}
+ catch(e){if(e&&e.code==='permission-denied'){PR='';ecrire('profil','');pfAccueil();vMsg('Le code de la résidence a changé. Choisissez à nouveau votre profil.');voisinsAcces();return false}
+  vMsg(navigator.onLine===false?'Connexion Internet nécessaire pour voir les annonces entre voisins.':'Les annonces n’ont pas pu être chargées. Réessayez dans un moment.');return false}}
+function vBadge(){const b=$('n-voisins');if(!b)return;b.querySelector('i')?.remove();if(!VOK())return;const vu=lire('voisins-vu',0),n=VL.filter(a=>a.cree>vu&&a.auteur!==(VS&&VS.uid)&&a.sigPar.length<SIG).length;
  if(n)b.insertAdjacentHTML('beforeend',`<i aria-label="${n} nouvelles annonces">${n}</i>`)}
-async function voisins(){$('v-demo').hidden=!!FB;const ok=!!VCODE;$('v-code').hidden=ok;$('v-app').hidden=!ok;if(!ok)return;
+function voisinsAcces(){$('v-demo').hidden=!!FB;$('v-pf').hidden=VOK();$('v-app').hidden=!VOK()}
+async function voisins(){voisinsAcces();if(!VOK())return;
  if(await vCharger()){ecrire('voisins-vu',Date.now());vAffiche();vBadge()}}
-async function vFond(){if(!VCODE||navigator.onLine===false)return;if(await vCharger())vBadge();if(location.hash==='#voisins'){ecrire('voisins-vu',Date.now());vAffiche();vBadge()}}
+async function vFond(){if(!VOK()||navigator.onLine===false)return;if(await vCharger())vBadge();if(location.hash==='#voisins'){ecrire('voisins-vu',Date.now());vAffiche();vBadge()}}
 $('v-r').innerHTML=Object.entries(RUB).map(([k,t])=>`<option value="${k}">${t}</option>`).join('');
-$('v-code').onsubmit=async e=>{e.preventDefault();const c=$('v-c').value.trim();if(!c)return;
- try{if(await(await vStore()).verifier(c)){VCODE=c;ecrire('voisins-code',c);vMsg('');voisins()}else vMsg('Ce code n’est pas le bon. Demandez-le à la loge.')}catch{vMsg('Vérification impossible. Vérifiez votre connexion Internet.')}};
 $('v-filtres').onclick=e=>{const b=e.target.closest('[data-r]');if(b){VF=b.dataset.r;vAffiche()}};
-const vForm=o=>{$('v-form').hidden=!o;$('v-nouv').hidden=o;if(o){$('v-form').reset();vPhoto='';$('v-apercu').hidden=true;$('v-apt').value=lire('voisins-apt','');$('v-t').focus()}};
+const vForm=o=>{$('v-form').hidden=!o;$('v-nouv').hidden=o;if(o){$('v-form').reset();vPhoto='';$('v-apercu').hidden=true;$('v-apt').value=lire('voisins-apt',GEST(PR)?PROF[PR]:'');$('v-t').focus()}};
 $('v-nouv').onclick=()=>vForm(true);$('v-ann').onclick=()=>vForm(false);
 // Photo réduite sur le téléphone (800 px, JPEG) pour rester légère
 $('v-p').onchange=async()=>{const f=$('v-p').files[0];vPhoto='';$('v-apercu').hidden=true;if(!f)return;
@@ -274,14 +301,10 @@ $('v-liste').onclick=async e=>{const b=e.target.closest('[data-v]');if(!b)return
   if(v==='sig'){await s.signaler(id);toast('Merci','L’annonce est signalée. Elle sera masquée si plusieurs voisins la signalent.')}
   if(v==='garder')await s.maj(id,{sigPar:[]});
   await voisins()}catch{b.disabled=false;toast('Action impossible','Vérifiez votre connexion Internet et réessayez.')}};
-$('v-mod').onclick=()=>{if(VMOD){VMOD=false;ecrire('voisins-mod',false);return vAffiche()}$('v-modf').hidden=false;$('v-mc').value='';$('v-mc').focus()};
-$('v-moda').onclick=()=>{$('v-modf').hidden=true};
-$('v-modf').onsubmit=async e=>{e.preventDefault();const c=$('v-mc').value.trim();if(!c)return;
- try{if(await(await vStore()).moderer(c)){VMOD=true;ecrire('voisins-mod',true);$('v-modf').hidden=true;vAffiche();toast('Modération activée','Vous voyez les annonces signalées et pouvez les supprimer.')}else toast('Code refusé','Ce code de modération n’est pas le bon.')}catch{toast('Vérification impossible','Vérifiez votre connexion Internet.')}};
-vFond();document.addEventListener('visibilitychange',()=>{if(!document.hidden)vFond()});
+pfAccueil();if(!PR)pfOuvrir();vFond();document.addEventListener('visibilitychange',()=>{if(!document.hidden)vFond()});
 
 // Navigation
-function aller(){const h=location.hash.slice(1)||'infos',d=$(h),s=d&&d.tagName==='DETAILS'?h.split('-')[0]:$('s-'+h)?h:'infos';
+function aller(){const h=location.hash.slice(1)||'infos',d=$(h);let s=d&&d.tagName==='DETAILS'?h.split('-')[0]:$('s-'+h)?h:'infos';if(s==='publier'&&!GEST(PR))s='infos';
  document.querySelectorAll('main>section').forEach(x=>x.hidden=x.id!=='s-'+s);document.querySelectorAll('nav a').forEach(x=>x.id==='n-'+s||(s==='installer'||s==='publier')&&x.id==='n-infos'?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
  if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView({block:'start'})}else scrollTo(0,0);if(s==='voisins')voisins()}
 addEventListener('hashchange',aller);aller();
