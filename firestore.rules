@@ -1,0 +1,54 @@
+// Règles de sécurité de la base Firebase (onglet « Entre voisins »).
+// À coller dans Console Firebase > Firestore Database > Règles, après avoir remplacé :
+//   CODE-RESIDENCE  : le code donné aux résidents (à changer si le code circule hors de la résidence)
+//   CLE-MODERATION  : le code réservé aux gardiens et à Citya
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /residences/{code} {
+      function residence() { return code == 'CODE-RESIDENCE' && request.auth != null; }
+      function moderateur() {
+        return residence() && exists(/databases/$(database)/documents/residences/$(code)/moderateurs/$(request.auth.uid));
+      }
+
+      match /moderateurs/{uid} {
+        allow get: if residence() && request.auth.uid == uid;
+        allow create, update: if residence() && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['cle']) && request.resource.data.cle == 'CLE-MODERATION';
+      }
+
+      match /annonces/{id} {
+        function valide(d) {
+          return d.keys().hasOnly(['r', 't', 'm', 'apt', 'photo', 'auteur', 'cree', 'expire', 'sigPar'])
+            && d.r in ['donne', 'cherche', 'aide', 'annonce']
+            && d.t is string && d.t.size() > 0 && d.t.size() <= 80
+            && d.m is string && d.m.size() <= 600
+            && d.apt is string && d.apt.size() > 0 && d.apt.size() <= 40
+            && d.photo is string && d.photo.size() <= 300000
+            && d.cree is timestamp && d.expire is timestamp
+            && d.expire <= request.time + duration.value(8, 'd')
+            && d.sigPar is list;
+        }
+        allow read: if residence();
+        // Publier : 7 jours maximum, au nom de la personne qui publie
+        allow create: if residence() && valide(request.resource.data)
+          && request.resource.data.auteur == request.auth.uid && request.resource.data.sigPar.size() == 0;
+        allow update: if residence() && (
+          // L'auteur modifie ou renouvelle son annonce (7 jours de plus au maximum)
+          (resource.data.auteur == request.auth.uid && valide(request.resource.data)
+            && request.resource.data.auteur == resource.data.auteur
+            && request.resource.data.sigPar == resource.data.sigPar)
+          // Un voisin signale l'annonce (une seule fois)
+          || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['sigPar'])
+            && !(request.auth.uid in resource.data.sigPar)
+            && request.resource.data.sigPar == resource.data.sigPar.concat([request.auth.uid]))
+          // La modération garde une annonce signalée
+          || (moderateur() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['sigPar'])
+            && request.resource.data.sigPar.size() == 0));
+        // Supprimer : l'auteur, la modération, ou n'importe qui une fois l'annonce expirée
+        allow delete: if residence()
+          && (resource.data.auteur == request.auth.uid || moderateur() || resource.data.expire < request.time);
+      }
+    }
+  }
+}
